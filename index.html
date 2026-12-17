@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+body {
+  background: #07111e;
+  color: #00d9ff;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+h1 { font-size: 38px; }
+#circle {
+  border: 3px solid #00d9ff;
+  border-radius: 50%;
+  width: 160px;
+  height: 160px;
+  margin: 35px auto;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  box-shadow: 0 0 25px #00d9ff;
+}
+button {
+  background: #00bde8;
+  color: #00121e;
+  border: 0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 17px;
+  margin: 8px;
+}
+#respuesta {
+  color: white;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>ASISTENTE PERSONAL</p>
+<div id="circle">🤖</div>
+<button onclick="escuchar()">🎙️ HABLAR CON JARVIS</button>
+<p id="respuesta">Esperando instrucciones...</p>
+
+<script>
+function hablar(texto) {
+  document.getElementById("respuesta").innerText = texto;
+  let voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "es-ES";
+  speechSynthesis.speak(voz);
+}
+
+function escuchar() {
+  const Reconocimiento =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Reconocimiento) {
+    hablar("Tu navegador no admite reconocimiento de voz.");
+    return;
+  }
+
+  let reconocimiento = new Reconocimiento();
+  reconocimiento.lang = "es-ES";
+  reconocimiento.start();
+
+  reconocimiento.onresult = function(event) {
+    let comando = event.results[0][0].transcript.toLowerCase();
+
+    if (comando.includes("hola")) {
+      hablar("Hola. Soy Jarvis. ¿En qué puedo ayudarte?");
+    }
+    else if (comando.includes("hora")) {
+      hablar("La hora es " +
+        new Date().toLocaleTimeString("es-PE"));
+    }
+    else if (comando.includes("youtube")) {
+      hablar("Abriendo YouTube.");
+      window.open("https://www.youtube.com", "_blank");
+    }
+    else if (comando.includes("cómo estás")) {
+      hablar("Estoy funcionando correctamente.");
+    }
+    else {
+      hablar("No he entendido el comando. Inténtalo otra vez.");
+    }
+  };
+}
+</script>
+</body>
+</html>
